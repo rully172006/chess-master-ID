@@ -255,16 +255,12 @@ button:disabled {
   }
 }
 
-@media (max-width:520px) {
-  body {
-    padding: 8px;
-  }
+@media (max-width: 520px) {
+  body { padding: 8px; }
+  main { grid-template-columns: 1fr; }
+}
 
-  main {
-    grid-template-columns: 1fr;
-  }
-
-  body {
+body {
   min-height: 100vh;
 }
 
