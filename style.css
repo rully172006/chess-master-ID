@@ -1,0 +1,280 @@
+:root {
+  --navy: #0b1733;
+  --panel: #14244a;
+  --gold: #d8b14a;
+  --text: #eef2fb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font: 15px/1.5 "Segoe UI", Roboto, sans-serif;
+  padding: 16px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+h1 {
+  color: var(--white);
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
+}
+
+h2 {
+  color: var(--white);
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 600px) 240px;
+  gap: 20px;
+  justify-content: center;
+  align-items: start;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+select,
+button {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  font: inherit;
+}
+
+select {
+  background: var(--navy);
+  color: var(--text);
+  border: 1px solid var(--gold);
+}
+
+button {
+  background: var(--gold);
+  color: var(--navy);
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid #4da3ff;
+  outline-offset: -3px;
+}
+
+#engine {
+  font-size: .8rem;
+  margin-top: 10px;
+}
+
+.play {
+  width: 100%;
+  max-width: min(600px, max(320px, 100vh - 260px));
+  justify-self: center;
+}
+
+.player {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  margin: 6px 0;
+  background: var(--panel);
+  border-radius: 8px;
+  border: 2px solid transparent;
+}
+
+.player.active {
+  border-color: var(--white);
+}
+
+.player b {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.2rem;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  width: 100%;
+  aspect-ratio: 1;
+  border: 3px solid var(--gold);
+  container-type: inline-size;
+}
+
+.sq {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sq.light {
+  background: #F3E2C0;
+}
+
+.sq.dark {
+  background: #6B3F22;
+}
+
+.piece {
+  font: 400 10cqw/1 "Segoe UI Symbol", "Noto Sans Symbols2", "DejaVu Sans", serif;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.piece.w {
+  color: #fff;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 0 3px #000;
+}
+
+.piece.b {
+  color: #000;
+  text-shadow: -1px 0 0 #d9c7a5, 1px 0 0 #d9c7a5, 0 -1px 0 #d9c7a5, 0 1px 0 #d9c7a5;
+}
+
+.sq.last {
+  box-shadow: inset 0 0 0 3px #ff00aa;
+}
+
+.sq.selected {
+  box-shadow: inset 0 0 0 5px var(--white);
+}
+
+.sq.check {
+  box-shadow: inset 0 0 0 5px #000000;
+}
+
+.sq.move::after {
+  content: "";
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: var(--gold);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sq.move.capture::after {
+  width: 88%;
+  height: 88%;
+  background: none;
+  border: 4px solid var(--gold);
+}
+
+#status {
+  text-align: center;
+  color: var(--gold);
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+#history {
+  max-height: 340px;
+  overflow: auto;
+  padding-left: 28px;
+}
+
+#history li span {
+  display: inline-block;
+  min-width: 70px;
+}
+
+#score {
+  margin-bottom: 16px;
+}
+
+#promo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+#choices {
+  display: flex;
+  gap: 8px;
+}
+
+#choices button {
+  font-size: 2.2rem;
+  width: 64px;
+}
+
+@media (max-width:1100px) {
+  main {
+    grid-template-columns: 1fr 1fr;
+    max-width: 640px;
+    margin: auto;
+  }
+
+  .play {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+}
+
+@media (max-width:520px) {
+  body {
+    padding: 8px;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  body {
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(11, 23, 51, 0.6), rgba(11, 23, 51, 0.6)),
+    url("assets/images/background.jpg") center / cover no-repeat;
+}
+}
