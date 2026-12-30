@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const GLYPH = { k:'♚', q:'♛', r:'♜', b:'♝', n:'♞', p:'♟' };
+const pieceImg = (color, type) => `<img class="piece" src="assets/images/pieces/${color}${type.toUpperCase()}.svg" alt="">`;
 const VALUE = { p:100, n:320, b:330, r:500, q:900, k:0 };
 const NAME = { w:'Putih', b:'Hitam' };
 const game = new Chess();
@@ -11,7 +11,6 @@ let ticket = 0, thinking = false, engine = null, engineReady = false, engineTick
 
 const vsAI = () => $('mode').value === 'pvc';
 const aiTurn = () => vsAI() && game.turn() !== $('color').value;
-const glyph = type => GLYPH[type] + '\uFE0E';
 
 /* ---------- Tampilan ---------- */
 function render(animate) {
@@ -34,7 +33,9 @@ function render(animate) {
     if (piece && piece.type === 'k' && piece.color === game.turn() && game.in_check()) sq.classList.add('check');
     const target = targets.find(m => m.to === name);
     if (target) sq.classList.add('move', ...(target.captured ? ['capture'] : []));
-    if (piece) sq.innerHTML = `<span class="piece ${piece.color}">${glyph(piece.type)}</span>`;
+    if (piece) sq.innerHTML = pieceImg(piece.color, piece.type);
+    if (i % 8 === 0) sq.insertAdjacentHTML('beforeend', `<span class="coord rank">${name[1]}</span>`);
+    if (i >= 56) sq.insertAdjacentHTML('beforeend', `<span class="coord file">${name[0]}</span>`);
     sq.onclick = () => click(name);
     board.appendChild(sq);
   }
@@ -58,13 +59,23 @@ function renderClocks() {
   const bottom = flipped ? 'b' : 'w', top = flipped ? 'w' : 'b';
   [['top', top], ['bottom', bottom]].forEach(([id, c]) => {
     const who = vsAI() ? (c === $('color').value ? 'Anda' : 'Komputer') : 'Pemain';
-    $(id).innerHTML = `<span>${who} (${NAME[c]})</span><b>${format(time[c])}</b>`;
+    $(id).innerHTML = `<span class="avatar ${c}">${pieceImg(c, 'k')}</span><strong>${who} (${NAME[c]})</strong><b>${format(time[c])}</b>`;
     $(id).classList.toggle('active', !result && game.turn() === c);
   });
 }
 
+function renderEval() {
+  // evaluate() bernilai dari sisi yang sedang jalan; ubah ke sisi Putih
+  let pawns = (game.turn() === 'w' ? evaluate() : -evaluate()) / 100;
+  if (result) pawns = result.winner === 'w' ? 99 : result.winner === 'b' ? -99 : 0;
+  $('eval-fill').style.height = `${50 + 50 * Math.tanh(pawns / 5)}%`;
+  $('eval-num').textContent = Math.abs(pawns) === 99 ? '' : Math.abs(pawns).toFixed(1);
+  $('eval').classList.toggle('flipped', flipped);
+}
+
 function renderInfo() {
   renderClocks();
+  renderEval();
   $('status').textContent = result ? result.text
     : `Giliran ${NAME[game.turn()]}${game.in_check() ? ' (Skak!)' : ''}${thinking ? ' • komputer berpikir…' : ''}`;
   $('score').textContent = `Putih ${score.w} • Hitam ${score.b} • Seri ${score.d}`;
@@ -96,7 +107,8 @@ function askPromotion(move) {
   $('choices').innerHTML = '';
   ['q', 'r', 'b', 'n'].forEach(type => {
     const button = document.createElement('button');
-    button.textContent = glyph(type);
+    button.innerHTML = pieceImg(move.color, type);
+    button.setAttribute('aria-label', type);
     button.onclick = () => { $('promo').hidden = true; play({ ...move, promotion:type }); };
     $('choices').appendChild(button);
   });
@@ -238,6 +250,10 @@ function stopAI() {
 }
 
 /* ---------- Kontrol ---------- */
+document.querySelectorAll('[data-tab]').forEach(button => button.onclick = () => {
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b === button));
+  ['game', 'settings'].forEach(t => $('tab-' + t).hidden = t !== button.dataset.tab);
+});
 function restart() {
   stopAI();
   game.reset();
