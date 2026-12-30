@@ -6,7 +6,7 @@
 - Klik ganda `index.html` juga bisa, tetapi Stockfish biasanya diblokir sehingga Hard memakai AI cadangan.
 
 ## Cara menguji (pakai mode Player vs Player, kecuali poin AI)
-1. Gerakan: klik bidak; titik emas menunjukkan langkah legal.
+1. Gerakan: klik bidak; titik gelap menunjukkan langkah legal.
 2. Skakmat: f3, e5, g4, Qh4.
 3. Rokade: e4 e5, Nf3 Nc6, Bc4 Bc5, lalu klik raja e1 ke g1.
 4. En passant: e4 a6, e5 d5, lalu pion e5 ke d6.
@@ -17,10 +17,10 @@
 
 ## Fungsi file
 - `index.html`: struktur halaman.
-- `style.css`: tampilan, papan hitam-putih, responsif.
+- `style.css`: tampilan, papan hijau-krem, responsif.
 - `script.js`: permainan, timer, skor, AI.
 - `assets/js/chess.js`: Chess.js 0.10.3 (aturan catur, lisensi BSD).
 - `assets/js/stockfish.js`: Stockfish.js 10.0.2 (mesin AI, lisensi GPL).
-- `assets/images`, `assets/icons`: kosong, untuk pengembangan.
+- `assets/images/pieces`: bidak SVG set cburnett karya Colin M.L. Burnett (lisensi CC BY-SA 3.0).
 
 Skor tersimpan selama halaman belum dimuat ulang.
